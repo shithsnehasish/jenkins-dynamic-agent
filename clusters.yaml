@@ -1,0 +1,74 @@
+# Single source of truth for all OpenShift clusters.
+# Adding a 9th cluster = one block here + one Jenkins credential (see bootstrap script).
+#
+# credentialsId  -> must match a "Secret text" credential in Jenkins holding the SA token
+# serverUrl      -> from `oc whoami --show-server` on that cluster
+# namespace      -> namespace where agent pods will be spawned
+# caCertId       -> (optional) "Secret file" or "Secret text" credential holding the cluster CA cert.
+#                   Omit / leave empty if you set disableHttpsCertCheck: true
+# disableHttpsCertCheck -> set true to skip TLS verification (not recommended for prod)
+
+clusters:
+  cluster1:
+    serverUrl: "https://api.cluster1.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster1-sa-token"
+    caCertId: "cluster1-ca-cert"
+    disableHttpsCertCheck: false
+
+  cluster2:
+    serverUrl: "https://api.cluster2.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster2-sa-token"
+    caCertId: "cluster2-ca-cert"
+    disableHttpsCertCheck: false
+
+  cluster3:
+    serverUrl: "https://api.cluster3.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster3-sa-token"
+    caCertId: "cluster3-ca-cert"
+    disableHttpsCertCheck: false
+
+  cluster4:
+    serverUrl: "https://api.cluster4.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster4-sa-token"
+    caCertId: "cluster4-ca-cert"
+    disableHttpsCertCheck: false
+
+  cluster5:
+    serverUrl: "https://api.cluster5.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster5-sa-token"
+    caCertId: "cluster5-ca-cert"
+    disableHttpsCertCheck: false
+
+  cluster6:
+    serverUrl: "https://api.cluster6.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster6-sa-token"
+    caCertId: "cluster6-ca-cert"
+    disableHttpsCertCheck: false
+
+  cluster7:
+    serverUrl: "https://api.cluster7.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster7-sa-token"
+    caCertId: "cluster7-ca-cert"
+    disableHttpsCertCheck: false
+
+  cluster8:
+    serverUrl: "https://api.cluster8.example.com:6443"
+    namespace: "jenkins-agents"
+    credentialsId: "cluster8-sa-token"
+    caCertId: "cluster8-ca-cert"
+    disableHttpsCertCheck: false
+
+# Default container image for the agent pod. Override per-pipeline if needed.
+defaults:
+  agentImage: "jenkins/inbound-agent:latest"
+  jnlpResourceRequestCpu: "200m"
+  jnlpResourceRequestMemory: "256Mi"
+  jnlpResourceLimitCpu: "500m"
+  jnlpResourceLimitMemory: "512Mi"

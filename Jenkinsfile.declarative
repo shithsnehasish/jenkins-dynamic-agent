@@ -1,0 +1,50 @@
+// examples/Jenkinsfile.declarative
+//
+// Declarative pipeline: pick a cluster via a build parameter; the agent block
+// resolves everything from the shared-library registry. No cloud needs to exist
+// in Manage Jenkins.
+//
+// Requires the shared library to be configured in Jenkins (Manage Jenkins ->
+// System -> Global Pipeline Libraries), e.g. named "ocp-lib".
+
+@Library('ocp-lib') _
+
+// Resolve the chosen cluster's config at load time (outside the agent block,
+// because declarative agent{} needs the values up front).
+def CLUSTER = params.CLUSTER ?: 'cluster1'
+def cfg     = ocpClusters.get(CLUSTER)
+def podYaml = ocpPodYaml(cfg)
+
+pipeline {
+  agent {
+    kubernetes {
+      cloud         CLUSTER          // arbitrary label; doesn't need a Manage Jenkins cloud
+      serverUrl     cfg.serverUrl
+      namespace     cfg.namespace
+      credentialsId cfg.credentialsId
+      yaml          podYaml
+    }
+  }
+
+  parameters {
+    // Keep this choice list in sync with clusters.yaml, or generate it.
+    choice(name: 'CLUSTER',
+           choices: ['cluster1','cluster2','cluster3','cluster4',
+                     'cluster5','cluster6','cluster7','cluster8'],
+           description: 'Target OpenShift cluster for the agent pod')
+  }
+
+  stages {
+    stage('Info') {
+      steps {
+        sh 'echo "Running agent on cluster: ${CLUSTER}"'
+        sh 'oc version || true'
+      }
+    }
+    stage('Build') {
+      steps {
+        sh 'echo "your build steps here"'
+      }
+    }
+  }
+}
